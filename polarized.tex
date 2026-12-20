@@ -1,0 +1,373 @@
+\input{style}
+\hypersetup{pdftitle={Strict interlacing on polarized Jacobi--Stirling diagonals}}
+\newcommand{\inter}{\mathrel{\triangleleft}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Strict interlacing on polarized\\[3pt] Jacobi--Stirling diagonals\par}
+\draft
+\end{center}
+
+\begin{abstract}
+On each fixed-degree diagonal of the Jacobi--Stirling descent array we prove strict interlacing for adjacent entries. In fact, after polarization of the variable counting retained barred letters, increasing any one of the independent nonnegative parameters produces strict interlacing and moves every zero to the left. We prove a criterion for strictness using real fibres and the projective form of Rolle's theorem. We use the pencil method of Tang and Ding, including their positive-parameter theorem for insertion counts at least 400. Below this threshold two finite sign certificates cover the whole parameter half-line. They give real stability in all orders and settle the trivariate conjecture of Xie. A separate integer calculation checks the unweighted comparisons.
+\end{abstract}
+
+\section{The comparison}
+Use the alphabet $\bar1<1<\bar2<2<\cdots<\bar k<k$ with two copies of each unbarred letter and one copy of each barred letter. Remove the barred letters with indices in $S\subseteq[k]$. A Jacobi--Stirling permutation of the remaining multiset has only larger letters between equal letters. With descents counted at internal adjacent positions, put
+\[
+ A_{k,i}(x)=\sum_{\substack{S\subseteq[k]\\|S|=i}}\ \sum_{\pi}x^{\mathrm{des}(\pi)} .
+\]
+The generating numerator of Gessel, Lin and Zeng \cite{GLZ} includes an additional factor $x$. We work with this factor removed throughout.
+
+Set $N=2k-i$, $h=k-i$, $d=\lfloor N/2\rfloor$ and
+\[
+ B_{N,h}(x)=A_{N-h,N-2h}(x),\qquad
+ Q_N(x,z)=\sum_{h=0}^d B_{N,h}(x)z^h .
+\]
+Here $h$ counts the retained barred letters. The $d+1$ polynomials in a diagonal have degree $N-1$. For polynomials of the same positive degree $m$ write $U\inter V$ when their zeros are simple and real and, in increasing order, satisfy
+\[
+ u_1<v_1<u_2<v_2<\cdots<u_m<v_m .
+\]
+\begin{theorem}\label{main}
+For $N\ge2$ and $0\le h<d$ we have
+\[
+ B_{N,h+1}\inter B_{N,h}.
+\]
+All these zeros are negative. In particular $A_{k-1,i-2}\inter A_{k,i}$ for $2\le i\le k$.
+\end{theorem}
+For example, the diagonal $N=4$ reads, with the largest $h$ first,
+\[
+ 1+14x+21x^2+4x^3
+ \ \inter\ 3+55x+116x^2+36x^3
+ \ \inter\ 1+22x+58x^2+24x^3.
+\]
+Each symbol compares two consecutive entries. For $N=1$ the only entry is $1$.
+
+\subsection{Independent parameters}
+The conclusions persist under two types of reweighting. First let $u\ge0$ and write
+\[
+ B^{[u]}_{N,h}(x)=[z^h]Q_N(x,z+u)
+   =\sum_{\ell=h}^d\binom{\ell}{h}u^{\ell-h}B_{N,\ell}(x).
+\]
+\begin{theorem}\label{shift}
+For every $N\ge2$ and $0\le h<d$,
+\[
+ B^{[u]}_{N,h+1}\inter B^{[u]}_{N,h}.
+\]
+Each zero of $B^{[u]}_{N,h}$ has strictly negative derivative with respect to $u$.
+\end{theorem}
+For the second assertion about reweighting, write $I=[0,\infty]$ and represent $a\in I$ by $(u,v)=(a,1)$ if finite, and by $(1,0)$ at infinity. Define
+\[
+ \PP_N(x;a_1,\ldots,a_d)=
+ \sum_{h=0}^d \frac{B_{N,h}(x)}{\binom dh}
+    \sum_{\substack{S\subseteq[d]\\|S|=h}}
+          \prod_{i\in S}u_i\prod_{i\notin S}v_i .
+\]
+This is the symmetric polarization in $z$, written in homogeneous coordinates in each argument. Setting all $a_i=z$ recovers $Q_N(x,z)$ for finite $z$.
+
+\begin{theorem}\label{full}
+For $N\ge2$, $Q_N$ is real stable. Fix any $d-1$ parameters in $I$ and denote the remaining polynomial by $H_a(x)$ when its last parameter is $a$. All $H_a$ have $N-1$ simple negative zeros. For $0\le a<b\le\infty$,
+\[
+ H_b\inter H_a.
+\]
+At each finite $a$ all the zeros have strictly negative derivatives with respect to $a$.
+\end{theorem}
+Thus, even at the boundary of the positive orthant, each ordered zero strictly decreases under a componentwise increase with at least one strict coordinate. The interlacing assertion compares two assignments differing in just one coordinate. The parameters act on a symmetric polarization of the diagonal. They do not assign arbitrary weights to the individual deletion sets in a row.
+
+\begin{proof}[Reduction of Theorems~\ref{main} and \ref{shift} to Theorem~\ref{full}]
+With $h$ parameters at infinity and all others at $u$, the polarization is $B^{[u]}_{N,h}/\binom dh$, by counting the subsets containing the prescribed $h$ positions. Move one more parameter to infinity for the comparison. For the derivative either vary all finite parameters together or differentiate the coefficient formula. Setting $u=0$ gives Theorem~\ref{main}.
+\end{proof}
+
+\subsection{Relation to earlier work}
+Gessel, Lin and Zeng \cite[Conjecture~15]{GLZ} asked for real-rootedness. Ma and Wang \cite{MW} established several infinite families. The preprint of Tang and Ding \cite[Theorem~1.1]{TD} gives real-rootedness for all orders and indices. Our proof uses the pencil argument and the large-order result from that preprint, specified in Section~\ref{input}. We take its analytic estimates as inputs. Our calculation for $N<400$ is independent of their finite verification and treats the pencil for all positive parameters.
+
+Changing $i$ by one with $k$ fixed changes the degree. Such comparisons occur in the work of Fang \cite{Fang} and in a preprint of Xie \cite{Xie}. Our comparison changes both indices, keeping $2k-i$ fixed. In particular, it includes the equal-degree comparisons at the four-deletion boundary studied in \cite{Correia,Schubr}. The distinction between strict and weak alternation matters, since stability alone permits common factors.
+
+In a separate manuscript Xie \cite[Conjecture~6.2]{Xiediag} asks about a trivariate diagonal. Corollary~\ref{Xie62} identifies it with our homogeneous form up to a monomial. For $N\ge400$ this part already follows from \cite{TD}. The fixed-length sums in \cite[Theorem~5.2 and Conjecture~6.3]{Xiediag} hold $3k-2-i$ constant and are different.
+
+\section{A criterion for strictness}
+Write $\HH$ for the open upper half-plane. A real bivariate polynomial is stable if it has no zero in $\HH^2$. We use two elementary facts. A real specialization of a stable polynomial is stable or identically zero, by taking limits from $\HH$ and applying Hurwitz's theorem. Partial differentiation preserves stability up to the zero polynomial. For the latter fact, first specialize one variable to a value in $\HH$. The leading coefficient in the other variable cannot vanish there, by taking a limit at imaginary infinity after division by the highest power. The univariate assertion now follows from Gauss--Lucas.
+
+\begin{lemma}\label{pick}
+Let $P(x,z)$ be real stable and let $\xi\in\R$ be such that $p(z)=P(\xi,z)$ is nonzero. Then $P_x(\xi,z)/p(z)$ has only simple real poles and grows at most linearly at infinity.
+\end{lemma}
+\begin{proof}
+For $z\in\HH$, the roots in $x$ of $P(x,z)$ lie in the closed lower half-plane. Each term $1/(\xi-\lambda)$ in its logarithmic derivative has nonpositive imaginary part. A real rational function with this property has only real poles, by conjugation. At a pole of order at least two the leading Laurent term takes imaginary parts of both signs on rays approaching from $\HH$. The same ray argument at infinity excludes polynomial parts of degree at least two.
+\end{proof}
+
+\subsection{Preserving strictness}
+For a bivariate polynomial $P$ of degree $d$ in $z$, denote its polarization in $z$ by $\PP$, with the same normalization as for $Q_N$. We give a sufficient condition for all its one-parameter comparisons.
+
+\begin{proposition}\label{strict}
+Let $P(x,z)=\sum_{j=0}^d P_j(x)z^j$ be real stable, $d\ge1$. Suppose the $P_j$ are of the same positive degree, with nonnegative coefficients and positive leading and constant terms. Assume
+\begin{enumerate}
+\item $P_0$ and $P_d$ have simple zeros,
+\item $P_0$ and $P_1$ have no common real zero,
+\item for every $c>0$ the negative zeros of $P(x,c(1-x))$ are simple.
+\end{enumerate}
+Then $\PP$ has the interlacing and derivative properties in Theorem~\ref{full}.
+\end{proposition}
+\begin{proof}
+Fix a real $\xi<0$. Write $p(z)=P(\xi,z)$ and view it as a binary form of degree $d$, with $d-\deg p$ roots at infinity. This form is nonzero by the second hypothesis, and all its roots are real projectively by stability. There is at most one root at infinity, counted with multiplicity. Indeed, if $\deg p\le d-2$, then $P_d(\xi)=0$ and $P_d'(\xi)\ne0$. This makes $P_x(\xi,z)/p(z)$ grow at least quadratically, contrary to Lemma~\ref{pick}.
+
+Nor is there a multiple root at a finite $a\in I$. If there were, $P(\xi,a)=P_z(\xi,a)=0$, and Lemma~\ref{pick} would give $P_x(\xi,a)=0$. This contradicts simplicity for $P_0$ when $a=0$, and for the restriction with $c=a/(1-\xi)$ otherwise.
+
+Fix parameters one at a time. If $D\ge2$ arguments are still free, write the partially polarized polynomial on their diagonal as $T(x,z)$. After fixing one more argument at $a$, its new diagonal is
+\[
+ T+\frac{a-z}{D}\,T_z\quad (a<\infty),\qquad
+ \frac1D\,T_z\quad (a=\infty).
+\]
+Indeed, for the binary form $\widetilde T(x;U,V)=V^D T(x,U/V)$ this is the directional derivative in $(u,v)$ divided by $D$, by symmetry and linearity in each pair. For finite $a$, coefficient $j$ becomes $((D-j)T_j+(j+1)aT_{j+1})/D$. For infinity it becomes $(j+1)T_{j+1}/D$. In the new range $0\le j<D$ all degree and positivity conditions are preserved.
+
+At $x=\xi$ this operation preserves the following three properties of the binary form in the remaining variable pairs on their diagonal. It is nonzero, has only real projective roots, and has no multiple root in $I$. To see this, use real projective coordinates taking the new infinity to $a$. For finite $a$ substitute $(U,V)=(aW-L,W)$, and at infinity use $(U,V)=(W,L)$. The directional derivative is now $\partial_W$. In the affine chart $L=1$ the old degree is $D$ or $D-1$, because $a$ was at most a simple root. The derivative is nonzero. By Rolle's theorem it has one simple root between consecutive distinct roots, and its other finite roots are inherited with multiplicity reduced by one. In degree $D-1$ as a binary form, the derivative has the same multiplicity at the new infinity as the old form. Transforming back proves the assertion.
+
+The same operation preserves bivariate stability. For fixed $x\in\HH$, the old diagonal is nonzero at $a$ by specialization and the coefficient conditions, using its leading coefficient for $a=\infty$. Thus its transform has degree $D$ in $W$ at $L=1$. The coordinate change has determinant one, so all roots lie outside $\HH$. By Gauss--Lucas the derivative has no roots in $\HH$ either. The inverse change again preserves $\HH$.
+
+After $d-1$ such steps the diagonal is $F(x)+zG(x)$. Its two coefficients have only real negative zeros by specialization at zero and infinity. They have no common zero, since at every real $\xi<0$ the linear form is nonzero. For $a<\infty$, $H_a=F+aG$ has only negative zeros and is coprime to $G$. The ratio $G/H_a$ has nonpositive imaginary part on $\HH$ by the logarithmic derivative in $z$ at $a$. Its poles are therefore simple with positive residues, by the ray argument of Lemma~\ref{pick}. As no cancellation is possible, all zeros of $H_a$ are simple.
+
+For $a<b<\infty$, $H_b/H_a=1+(b-a)G/H_a$. For $b=\infty$ the quotient is $G/H_a$. In each case the limit at infinity is positive, and the quotient decreases strictly between poles. It has one zero to the left of the first pole and one in each bounded gap. This proves $H_b\inter H_a$, including simplicity at infinity. Finally at a zero $\rho(a)$ of $H_a$,
+\[
+ \rho'(a)=-\frac{G(\rho(a))}{H_a'(\rho(a))}<0
+\]
+by positivity of the residue. At $a=0$ use the right derivative.
+\end{proof}
+
+\section{The ends of a diagonal}
+We give an elementary check of the hypotheses concerning the first two and the last coefficients. This step applies at every $N$.
+For a polynomial $P$ write
+\[
+ \D_m P=(1+mx)P+x(1-x)P'.
+\]
+In a word of length $m$ with $j$ descents, inserting a new largest letter, or a consecutive pair of equal largest letters, preserves the number of descents in $j+1$ gaps and increases it by one in $m-j$ gaps. The largest unbarred pair is consecutive. Removing this pair, and then its barred letter when present, gives the inverse operation \cite{MW}.
+
+A monomer represents insertion of an unbarred pair. A domino represents insertion of a barred letter followed by the pair. Each tiling of $N$ positions by $h$ dominoes and $N-2h$ monomers contributes one polynomial to $B_{N,h}$. Starting from $1$, apply $\D_m$ at each position, with $m$ the word length before the insertion. The initial application is $\D_0 1=1$. Before position $j\ge2$ the length is twice $j-1$ minus the number of domino starts among the first $j-1$ positions. In particular it exceeds the current degree $j-2$.
+
+\begin{lemma}\label{step}
+Suppose $U,V$ have degree $a$, positive leading coefficients, and simple negative zeros. Assume $U\inter V$ or that $V$ is a positive multiple of $U$. For $m>a$ and $\epsilon\in\{0,1\}$ the outputs $\D_m U$ and $\D_{m+\epsilon}V$ have degree $a+1$ and simple negative zeros. The first strictly interlaces the second, except in the proportional case with $\epsilon=0$, when the outputs are proportional.
+\end{lemma}
+\begin{proof}
+With $\rho$ ranging over the zeros of $U$, write
+\[
+ L(x)=\frac{\D_m U}{xU}=m+\frac1x+\sum_\rho\frac{1-x}{x-\rho}.
+\]
+Its derivative is strictly negative between the poles, its limit at negative infinity is $m-a>0$, and all residues are positive. There is one zero before each pole, including the pole at zero. The same argument applies to the second output. Write
+\[
+ R=V/U=c-\sum_\rho\frac{c_\rho}{x-\rho},\qquad c>0,\quad c_\rho\ge0.
+\]
+In the strictly interlacing case all $c_\rho$ are positive, by the signs at the roots. At a zero of $L$,
+\[
+ \frac{\D_{m+\epsilon}V}{xU}=(1-x)R'+\epsilon R.
+\]
+For $\epsilon=1$ this is $c+\sum_\rho c_\rho(1-\rho)/(x-\rho)^2>0$. For $\epsilon=0$ it is positive in the strict case. Dividing by $L$ gives strictly negative residues for the quotient of the second output by the first, so the zeros of the second lie to the right in the required alternating order.
+\end{proof}
+
+\begin{lemma}\label{ends}
+For $N\ge2$, $B_{N,1}\inter B_{N,0}$ and $B_{N,d}$ has simple negative zeros.
+\end{lemma}
+\begin{proof}
+In comparison with the all-monomer tiling, a one-domino tiling has lengths smaller by zero or one at every step. The inequality is strict at least at the second half of the domino. Lemma~\ref{step} gives strict interlacing with the all-monomer output. Taking the sum preserves this comparison by addition of residues.
+
+If $N$ is even there is just one maximal-domino tiling. If $N$ is odd the single monomer can occupy any odd position. Moving the monomer later increases the number of domino starts in any prefix by zero or one. Indeed, a prefix of length $j$ has $\lceil j/2\rceil$ starts before the monomer is included and $\lfloor j/2\rfloor$ once it is included. Two distinct placements give strict inequality in at least one proper prefix. Hence the individual outputs are totally ordered by strict interlacing. For each root index the span of its positions is disjoint from the span for the next index, by comparison of the two extreme outputs. A positive sum has one root in each span, by the common signs in the intervening gaps and at the two ends. This accounts for its degree.
+\end{proof}
+
+\section{Testing a continuum by sign changes}\label{finite}
+The remaining input is real stability with simplicity on the negative part of the pencil. We first give a finite certificate for a family with one unbounded parameter. We only need a lower bound on the number of distinct positive roots, which may be smaller than the degree.
+
+\begin{lemma}\label{motion}
+Let $R(s,t)$ be a real polynomial. For every $t\ge0$ suppose its signs at $s=0$ and $s=+\infty$ are fixed and nonzero, the latter interpreted as the eventual sign. Take fixed nodes
+\[
+ 0=s_0<s_1<\cdots<s_l<s_{l+1}=+\infty.
+\]
+Suppose the finite samples $R(s_i,0)$ are nonzero, and the positive zeros in $t$ at each interior node are simple. Call these zeros events and attach each event to its node. The end nodes have no events. Assume the signs at $t=0$ have $m$ changes. For each neighboring pair of nodes impose the following test.
+\begin{enumerate}
+\item The two event lists have no common value. Merge them in increasing order.
+\item Start $q$ at $1$ if the two initial signs differ, and at $0$ otherwise. Add one at each event of the left node and subtract one at each event of the right node. The value of $q$ must always be $0$ or $1$.
+\end{enumerate}
+Then $R(\,\cdot\,,t)$ has at least $m$ distinct positive roots for every $t\ge0$.
+\end{lemma}
+\begin{proof}
+Between events $q$ is the indicator of a sign change across this pair, by parity. At an event of a node, the pair on its left must go from one to zero and the pair on its right from zero to one. Thus its neighbors have opposite signs. At the event itself, omitting the zero gives one change between the two neighbors. Simultaneous events are at nonconsecutive nodes, so the argument works for them all, even if two have a common neighbor. The total number of sign changes, omitting zeros, stays $m$. Each change gives a positive root in an open interval between nonzero samples. The last interval can use a sufficiently large finite argument.
+\end{proof}
+
+For the computational part put $B_{0,0}=B_{1,0}=1$ and take missing entries to be zero. Insertion gives, for $N\ge2$ and $l=2N-h-2$,
+\[
+ B_{N,h}=\D_l\big(B_{N-1,h}+\D_{l-1}B_{N-2,h-1}\big).
+\]
+An independent two-stage version and two checks at $x=0,1$ appear in Appendix~\ref{check}.
+
+\begin{proposition}\label{swept}
+For $2\le N\le399$, the following two polynomials in $s$ have at least the indicated numbers of distinct positive roots for every $t\ge0$.
+\[
+\begin{array}{lll}
+ R_0(s,t)=Q_N(-s,t(1+s)), &\qquad m_0=N-1,\\
+ R_1(s,t)=Q_N(1+t,-s), &\qquad m_1=d.
+\end{array}
+\]
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+At $s=0$ each sign is positive. At positive infinity each sign is $(-1)^{m_i}$. For $R_0$ the degree in $s$ falls from $N-1+d$ to $N-1$ at $t=0$, with the same limiting sign. For $R_1$ the leading coefficient is $(-1)^d B_{N,d}(1+t)$.
+
+The files in \texttt{pencil-cert} specify the interior nodes and disjoint open intervals at each node. The verification procedure below uses no approximation to a root as an assumed bound.
+\begin{enumerate}
+\item Recompute all coefficients of $R_i(s_j,t)$ in $t$ at each interior node. Check that each has strict sign. Count the variations of the coefficient signs.
+\item Require that many intervals, with opposite strict signs at the endpoints of each. Use the leading coefficient sign at infinity. By Descartes' rule, these intervals account for all positive roots with multiplicity, one simple root in each.
+\item Verify the $m_i$ initial changes and the two conditions of Lemma~\ref{motion}. In each merged list the open intervals are disjoint and so specify the order of the events. A shared endpoint is allowed because its value is nonzero.
+\end{enumerate}
+Across the 796 tests the checker verifies 253,066 interior nodes and 3,257,714 events. In particular, the comparisons involve only signs at dyadic arguments, coefficient signs and comparisons of endpoints. Lemma~\ref{motion} then proves the two assertions.
+\end{proof}
+
+\begin{corollary}\label{small}
+For $2\le N\le399$ and $c>0$, $P_{N,c}(x)=Q_N(x,c(1-x))$ has $N-1$ simple negative roots and $d$ simple roots greater than $1$.
+\end{corollary}
+\begin{proof}
+Set $t=c$ in the first assertion of Proposition~\ref{swept}. For the second, write the $d$ positive roots of $R_1(s,t)$ as $s_1(t)<\cdots<s_d(t)$. They exhaust the degree, hence are simple and continuous on $t\ge0$. These roots are bounded as $t\to\infty$. Indeed their sum is $B_{N,d-1}(1+t)/B_{N,d}(1+t)$, a ratio of polynomials of equal degree. Each $s_j(t)-ct$ starts positive and is eventually negative. The $d$ resulting intersection parameters are distinct since at any given $t$ the roots are distinct. With $x=1+t$ these give $d$ positive roots of the pencil above $1$. Together the two counts exhaust the degree $N-1+d$.
+\end{proof}
+
+\section{From the pencil to strict interlacing}\label{input}
+\begin{proof}[Proof of Theorem~\ref{full}]
+Use $P_{N,c}(x)=Q_N(x,c(1-x))$ for all real $c$. Under $N=2k-i$ and $h=k-i$, $B_{N,h}$ is $B_{k,i}$ in the notation of Tang and Ding \cite{TD}. Their equation (2) gives this pencil. Their Proposition~2.2 covers $c\le0$ for all $N$, and their Corollary~4.2 covers $c>0$ when $N\ge400$, with simple negative zeros. Combining these results with Corollary~\ref{small} gives real-rootedness for every real $c$ in every order, and simplicity on the negative axis when $c>0$.
+
+We recall why this implies stability, following the proof of \cite[Proposition~2.3]{TD}. Set $M=N-1+d$. The homogeneous polynomial
+\[
+ L(X,Y,Z)=Y^M Q_N(X/Y,Z/Y)
+\]
+is positive at $e=(1,1,0)$. On a real line $(X,Y,Z)+te$ with $\delta=Y-X\ne0$ its restriction is
+\[
+ (Y+t)^M P_{N,Z/\delta}\big(1-\delta/(Y+t)\big).
+\]
+Factoring the pencil exhibits only real zeros, with extra factors $Y+t$ if needed. By the nonvanishing at $e$, the degree is $M$ even when $\delta=0$, where the result follows by a limit. Thus $L$ is hyperbolic in direction $e$. Its nonnegative coefficients connect $e$ to every positive vector by a segment in $\{L>0\}$. By G{\aa}rding's hyperbolicity cone theorem \cite{Gard}, all strictly positive vectors are hyperbolicity directions. A zero with strictly positive imaginary parts would give a nonreal root along such a direction. Specialization at $Y=1$ now proves stability of $Q_N$.
+
+The insertion rule gives the degree and positivity hypotheses. Lemma~\ref{ends} gives the first two conditions of Proposition~\ref{strict} and the pencil gives the last one. Applying that proposition completes the proof.
+\end{proof}
+
+\begin{corollary}[Xie's Conjecture 6.2]\label{Xie62}
+For every $N\ge1$ the polynomial
+\[
+ U_N(X,Y,W)=\sum_{h=0}^d A^{\rm hom}_{N-h,N-2h}(X,Y)\, W^h
+\]
+of \cite[Conjecture~6.2]{Xiediag} is real stable in three variables.
+\end{corollary}
+\begin{proof}
+In \cite[eq.~(4)]{Xiediag} the operator is $D=XY(\partial_X+\partial_Y)$ and the seed is $Y$. In our notation
+\[
+ D\big(XY^m f(X/Y)\big)=XY^{m+1}(\D_m f)(X/Y).
+\]
+Since $DY=DX$, induction using the two operations $YD$ and $YD^2$ gives
+\[
+ A^{\rm hom}_{k,i}(X,Y)=XY^{3k-i} A_{k,i}(X/Y) \qquad (k\ge1).
+\]
+Consequently $U_N=XY^{2N}Q_N(X/Y,W/Y)=XY^{N+1-d}L(X,Y,W)$, where $L$ is the stable form in the proof of Theorem~\ref{full}. The monomial has no zero in the product of upper half-planes. For $N=1$ the result is immediate from $U_1=XY^2$.
+\end{proof}
+
+\clearpage
+\appendix
+\section{Certificate for the whole parameter range}\label{check}
+\subsection{Reconstruction of coefficients}
+The standard-library program \texttt{verify.py} keeps the ordinary family $B$ and an intermediate family $J$, initialized by $B_{1,0}=J_{1,0}=J_{1,1}=1$. With $B_{0,0}=1$, the updates are
+\[
+ B_{N,h}=\D_{2N-h-2}J_{N-1,h},\qquad
+ J_{N,h}=B_{N,h}+\D_{2N-h-1}B_{N-1,h-1}.
+\]
+The coefficients of $\D_m P$ are $(j+1)p_j+(m-j+1)p_{j-1}$. One checks from the recurrence that
+\[
+ B_{N,h}(0)=\binom{k}{i},\qquad
+ B_{N,h}(1)=\frac{(3k-i)!}{3^{k-i}2^i(k-i)!\,i!},
+ \quad k=N-h,\quad i=N-2h.
+\]
+The second identity follows by setting $x=1$ at both stages. The unshifted integer verification in Appendix~\ref{direct} tests both values.
+
+\subsection{Encoding and verification}
+The file for one order and one axis is a sequence of records in increasing order of $s$. A record contains $s$ as a little-endian binary64, a little-endian unsigned 32-bit count, then that many pairs of binary64 endpoints in increasing order. Every finite number so stored is interpreted as an exact dyadic. The sentinel nodes $0,+\infty$ are implicit. For example the files for $N=2$ are empty. The two endpoint signs alone give the required one change on each axis.
+
+The generator first locates gaps between roots at the two ends of the parameter range. It inserts nodes when event lists fail to separate. Neither the choice of nodes nor the trial order of roots enters the verification. The checker \texttt{pencil\_check.py} reads only the trial data described above and uses the two-stage recurrence. It applies the tests of Proposition~\ref{swept} and Lemma~\ref{motion}, rejecting indeterminate signs. It evaluates $Q_N(-s,z)$ at $z=t(1+s)$ on the first axis. There the positive factors $(1+s)^h$ can be omitted for coefficient signs. On the second axis write $Q_N(x,-s)=\sum_j a_j x^j$. The checker obtains the signs of the translated coefficients from one convolution using
+\[
+ i!\,[t^i] Q_N(1+t,-s)=\sum_{j\ge i}(j!a_j)/(j-i)! .
+\]
+The endpoint signs here come from direct evaluation at $x=1+t$ before translation. Finite operations on real numbers use outward ball arithmetic in Arb \cite{Arb}, via python-flint 0.9.0. Through order 30, every coefficient and endpoint sign is also checked by exact integer arithmetic after clearing denominators.
+
+\subsection{Commands}
+Use Python with assertions enabled. The first command verifies the supplied data. The other two commands make and check a fresh set in a new directory. The argument specifying the number of workers can be reduced.
+\begin{verbatim}
+python -B pencil_check.py pencil-cert --jobs 8
+python -B sweep.py run 2 399 8 fresh
+python -B pencil_check.py fresh --jobs 8
+\end{verbatim}
+Controls include a reversed order of events, overlapping intervals, a missing event, a wrong bracket, duplicate nodes and a truncated record.
+
+\clearpage
+\section{Independent check of the unshifted comparison}\label{direct}
+This check is redundant for the proof. Its replay uses only the Python standard library. It tests the final comparison directly, without stability or the sweep. For $2\le N\le399$, each $B_{N,h}(-t)$ has open isolating intervals $(l_{h,j},r_{h,j})$ on $0<t<\infty$ with
+\begin{align*}
+ \operatorname{sgn} B_{N,h}(-l_{h,j})&=(-1)^{j-1},
+ &\operatorname{sgn} B_{N,h}(-r_{h,j})&=(-1)^j,\\
+ r_{h,j}&\le l_{h+1,j},
+ &r_{h+1,j}&\le l_{h,j+1}
+\end{align*}
+whenever the indices exist, with $1\le j<N$. At infinity take the limiting sign. The $N-1$ sign changes exhaust the degree. Reversing the order under $x=-t$ gives Theorem~\ref{main} directly in this range. Coincident endpoints cause no difficulty, since they are excluded.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Diagonals of positive degree & 398\\
+Polynomials & 40,198\\
+Intervals & 10,646,301\\
+Endpoint sign checks & 21,292,602\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Endpoint generation}
+The program \texttt{bracket.py} uses \texttt{diagonal.py} and python-flint 0.9.0. Ratios of consecutive coefficients select an initial grid in logarithmic coordinates. Subdivision separates overlapping intervals, and each sign is tested by ball arithmetic or exact integer evaluation. The grid is only a search rule. Each endpoint passed to the second program is an exact dyadic represented by a binary64 value, or positive infinity.
+
+\subsection{Integer replay}
+The checker reads two little-endian binary64 values per interval in increasing $h$ and then increasing $j$, with a separate file for each $N$.
+
+For a sign at $-t$, multiply the integer coefficients by $2^{64}$. For $0<t\le8$ use Horner evaluation with each product rounded to an integer with error less than one. If $t=A/2^b$ and $e=\max(0,\lfloor\log_2 A\rfloor+1-b)$, an error bound at degree $m$ is $m\,2^{em}$. For $t>8$ reverse the coefficients, evaluate at $-1/t$, and multiply the sign by $(-1)^m$. The error is at most $m$ in that case. Both bounds follow by propagating the one-step rounding errors. If the integer result does not dominate the error bound in absolute value, the checker clears denominators exactly.
+
+\subsection{Reproduction}
+The first command checks the distributed data. Use an empty directory \texttt{newcert} for the last two commands.
+\begin{verbatim}
+python -B verify.py cert --last 399 --jobs 12
+python -B controls.py
+python -B bracket.py --last 399 --jobs 14 --save newcert
+python -B verify.py newcert --last 399 --jobs 12
+\end{verbatim}
+Controls include direct enumeration of permutations through order three, a reversed comparison, a repeated polynomial and a polynomial with nonreal zeros. The integer replay rejects perturbed endpoints.
+
+\clearpage
+\assist
+
+\begin{thebibliography}{9}
+\bibitem{GLZ}
+I.~M. Gessel, Z. Lin and J. Zeng,
+\href{https://doi.org/10.1016/j.ejc.2012.06.008}{Jacobi--Stirling polynomials and $P$-partitions},
+\emph{European J. Combin.} \textbf{33} (2012), 1987--2000.
+\bibitem{MW}
+S.-M. Ma and M.-X. Wang,
+\href{https://arxiv.org/abs/2610.03111}{Binomial expansions of Jacobi--Stirling numbers and real-rootedness of Jacobi--Stirling descent polynomials}, 2026.
+\bibitem{TD}
+Z. Tang and M. Ding,
+\href{https://doi.org/10.5281/zenodo.24660096}{A computer-assisted proof of the Gessel--Lin--Zeng conjecture},
+version 1.2.0, 29 November 2026.
+\bibitem{Fang}
+C. Fang,
+\href{https://hexagonmath.org/2612.01082v2}{Interlacing and weighted obstructions for Jacobi--Stirling descent polynomials}, version 2, 2026.
+\bibitem{Xie}
+Q. Xie,
+\href{https://doi.org/10.5281/zenodo.24703806}{Resolution of the Gessel--Lin--Zeng conjecture via a master Sommerfeld--Watson integral, global saddle-point geometry, and rigorous interval certification}, 2026.
+\bibitem{Xiediag}
+Q. Xie, \href{https://doi.org/10.5281/zenodo.24698277}{Real stability, path hard-core models, and differential preservers for Jacobi--Stirling descent polynomials}, 2026.
+\bibitem{Correia}
+T. Correia, \href{https://doi.org/10.5281/zenodo.24779104}{Interlacing in growing endpoint ranges for four Jacobi--Stirling deletions}, 2026.
+\bibitem{Schubr}
+S. Schubr, \href{https://doi.org/10.5281/zenodo.24735659}{Extreme zeros and boundary interlacing for Jacobi--Stirling descent polynomials}, 2026.
+\bibitem{Gard}
+L. G{\aa}rding, \href{https://doi.org/10.1512/iumj.1959.8.58061}{An inequality for hyperbolic polynomials},
+\emph{J. Math. Mech.} \textbf{8} (1959), 957--965.
+\bibitem{Arb}
+F. Johansson, \href{https://doi.org/10.1109/TC.2017.2690633}{Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic},
+\emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\end{thebibliography}
+\end{document}

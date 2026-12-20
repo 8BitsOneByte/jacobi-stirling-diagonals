@@ -1,0 +1,1 @@
+PASS: exhaustive permutations k<=3. Reversal, common root, overlap and nonreal pair rejected.
